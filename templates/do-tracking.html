@@ -1,0 +1,88 @@
+<div>
+    <template id="tpl-tracking">
+        <div>
+            <h2>Tracking Delivery Order</h2>
+            
+            <div class="tracking-search">
+                <input 
+                    type="text" 
+                    v-model="searchKey" 
+                    placeholder="Cari No. DO atau NIM..." 
+                    @keyup.enter="cariDO" @keyup.esc="searchKey = ''"
+                > <button @click="cariDO" class="search-button">Lacak</button>
+            </div>
+            <p v-if="searchAttempted && !currentTracking" class="error-message">Nomor DO/NIM tidak ditemukan.</p>
+            
+            <hr>
+            
+            <h3>Tambah Delivery Order Baru</h3>
+            <form @submit.prevent="tambahDO">
+                <div class="form-row-grid">
+                    <label>Nomor DO:</label>
+                    <input type="text" :value="nextDONumber" disabled class="input-readonly"> 
+                    
+                    <label>NIM:</label>
+                    <input type="text" v-model="newDO.nim" required>
+                    
+                    <label>Nama:</label>
+                    <input type="text" v-model="newDO.nama" required>
+                    
+                    <label>Ekspedisi:</label>
+                    <select v-model="selectedEkspedisi" required>
+                        <option value="">Pilih Ekspedisi</option>
+                        <option v-for="pengiriman in pengirimanlist" :value="pengiriman.ekspedisi">{{ pengiriman.ekspedisi }}</option>
+                    </select>
+                    
+                    <label>Paket Bahan Ajar:</label>
+                    <select v-model="selectedPaket" required>
+                        <option value="">Pilih Paket</option>
+                        <option v-for="paketItem in paketlist" :value="paketItem.kode">{{ paketItem.kode }} - {{ paketItem.nama }}</option>
+                    </select>
+    
+                    <label>Tanggal Kirim:</label>
+                    <input type="date" v-model="newDO.tanggalKirim" required>
+                </div>
+                
+                <div class="package-details" v-if="detailPaket">
+                    <h4>Detail Isi Paket:</h4>
+                    <p>Kode Isi: <strong>{{ detailPaket.isi.join(', ') }}</strong></p>
+                    <p>Total Harga: <strong>{{ detailPaket.harga | formatRupiah }}</strong></p>
+                </div>
+                
+                <button type="submit" class="submit-button">Kirim DO</button>
+            </form>
+    
+            <hr>
+            
+            <div v-if="currentTracking" class="tracking-result">
+                <div class="tracking-header">
+                    <h2>{{ currentTracking.nomorDO }}</h2>
+                    <p>Status: <strong class="status-tracking">{{ currentTracking.status }}</strong></p>
+                    <p>Penerima: {{ currentTracking.nama }} ({{ currentTracking.nim }})</p>
+                    <p>Tanggal Kirim: <strong>{{ currentTracking.tanggalKirim | formatTanggalKirim }}</strong></p>
+                    <p>Total Harga: <strong>{{ currentTracking.total | formatRupiah }}</strong></p>
+                </div>
+                
+                <button @click="showProgressForm = !showProgressForm" class="action-btn progress-btn">
+                    {{ showProgressForm ? 'Tutup Form' : '+ Tambah Status Progress' }}
+                </button>
+                
+                <div v-if="showProgressForm" class="progress-form">
+                    <input type="text" v-model="newProgress" placeholder="Keterangan progress..." @keyup.enter="tambahProgress">
+                    <button @click="tambahProgress" class="submit-button">Tambah</button>
+                </div>
+                
+                <h4 class="timeline-title">Riwayat Perjalanan (Ekspedisi: {{ currentTracking.ekspedisi }})</h4>
+                <div class="timeline">
+                    <div class="timeline-item" v-for="step in currentTracking.perjalanan">
+                        <div class="dot"></div>
+                        <div class="details">
+                            <p class="keterangan">{{ step.keterangan }}</p>
+                            <span class="datetime">{{ step.waktu }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+</div>

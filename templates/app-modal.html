@@ -1,0 +1,11 @@
+<div>
+  <template id="tpl-modal">
+    <div class="modal" v-show="isOpen" @click.self="closeModal">
+      <div class="modal-content">
+        <span class="close-button" @click="closeModal">&times;</span>
+        <h2>{{ title }}</h2>
+        <slot></slot>
+      </div>
+    </div>
+  </template>
+</div>

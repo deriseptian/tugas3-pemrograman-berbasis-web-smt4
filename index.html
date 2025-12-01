@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SITTA UT - Tugas Praktik 3 (Vue Component)</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  </head>
+  <body>
+    <div id="app" class="container">
+      <h1>Sistem Informasi Tiras dan Transaksi Bahan Ajar (SITTA) UT</h1>
+
+      <nav class="main-nav">
+        <button @click="tab='stok'" :class="{ 'active': tab === 'stok' }">Stok Bahan Ajar</button>
+        <button @click="tab='tracking'" :class="{ 'active': tab === 'tracking' }">Tracking DO</button>
+        <button @click="tab='order'" :class="{ 'active': tab === 'order' }">Pemesanan</button>
+      </nav>
+
+      <hr />
+
+      <section v-show="tab === 'stok'">
+        <ba-stock-table
+          :items="state.stok"
+          :upbjjlist="state.upbjjList"
+          :kategorilist="state.kategoriList"
+          @create-item="handleCreateItem"
+          @update-item="handleUpdateItem"
+          @delete-item="handleDeleteItem"
+        ></ba-stock-table>
+      </section>
+
+      <section v-show="tab === 'tracking'">
+        <do-tracking
+          :trackingdata="state.tracking"
+          :paketlist="state.paket"
+          :pengirimanlist="state.pengirimanList"
+          @create-do="handleCreateDO"
+          @add-progress="handleAddProgress"
+          @keyup.enter.native="cariDO"
+          @keyup.esc.native="clearSearchDO"
+        ></do-tracking>
+      </section>
+
+      <section v-show="tab === 'order'">
+        <order-form :paketlist="state.paket" :ekspedisilist="state.pengirimanList" @order-created="handleNewOrderCreated"></order-form>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+
+    <script>
+      // Fungsi helper untuk memuat template dari file eksternal (memerlukan server HTTP, cth: Live Server)
+      async function loadTemplate(id, url) {
+        const response = await fetch(url);
+        const text = await response.text();
+
+        // Buat elemen template baru dan tambahkan ke body
+        const template = document.createElement('template');
+        template.id = id;
+        template.innerHTML = text;
+        document.body.appendChild(template);
+      }
+
+      // Memuat semua template yang diperlukan secara sinkron/berurutan
+      const loadTemplates = async () => {
+        await loadTemplate('tpl-badge', './templates/status-badge.html');
+        await loadTemplate('tpl-modal', './templates/app-modal.html');
+        await loadTemplate('tpl-stock', './templates/stock-table.html');
+        await loadTemplate('tpl-tracking', './templates/do-tracking.html');
+        await loadTemplate('tpl-order', './templates/order-form.html');
+      };
+
+      // Memuat template sebelum skrip Vue utama
+      loadTemplates().then(() => {
+        // Urutan skrip Vue harus tetap terjaga setelah template dimuat
+        const scripts = [
+          'js/services/api.js',
+          'js/components/app-modal.js',
+          'js/components/status-badge.js',
+          'js/components/ba-stock-table.js',
+          'js/components/do-tracking.js',
+          'js/components/order-form.js', // KOMPONEN BARU
+          'js/app.js'
+        ];
+
+        scripts.forEach((src) => {
+          const script = document.createElement('script');
+          script.src = src;
+          document.body.appendChild(script);
+        });
+      });
+    </script>
+  </body>
+</html>

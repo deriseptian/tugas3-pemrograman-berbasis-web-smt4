@@ -1,0 +1,9 @@
+<div>
+    <template id="tpl-badge">
+        <span class="status-badge" :class="statusClass" @mouseenter="showTooltip=true" @mouseleave="showTooltip=false">
+            <span v-html="statusIcon"></span>
+            {{ statusText }}
+            <div v-show="showTooltip" class="tooltip-text" v-html="catatan"></div>
+        </span>
+    </template>
+</div>

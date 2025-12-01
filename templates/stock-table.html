@@ -1,0 +1,101 @@
+<div>
+    <template id="tpl-stock">
+        <div class="stock-table-wrapper"> 
+            <h2>Data Stok Bahan Ajar</h2>
+            
+            <div class="controls-container">
+                <div class="filter-controls">
+                    <label>
+                        <input type="checkbox" v-model="filterKritis"> Stok Kritis/Kosong
+                    </label>
+                    
+                    <div class="filter-row">
+                        <select v-model="filterUpbjj">
+                            <option value="">Semua UPBJJ</option>
+                            <option v-for="upbjj in upbjjlist" :value="upbjj">{{ upbjj }}</option>
+                        </select>
+                        
+                        <select v-model="filterKategori" v-if="filterUpbjj">
+                            <option value="">Semua Kategori</option>
+                            <option v-for="kategori in kategorilist" :value="kategori">{{ kategori }}</option>
+                        </select>
+                        
+                        <select @change="changeSort(sortKey)" v-model="sortKey">
+                            <option value="judul">Judul</option>
+                            <option value="qty">Stok</option>
+                            <option value="harga">Harga</option>
+                        </select>
+                    </div>
+                    <button @click="resetFilters" class="reset-button">Reset Filter</button>
+                </div>
+    
+                <button @click="openCreateModal" class="add-button">+ Tambah Data</button>
+            </div>
+    
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th @click="changeSort('kode')">Kode/Judul</th>
+                            <th @click="changeSort('kategori')">Kategori</th>
+                            <th>UT-Daerah</th>
+                            <th>Lokasi Rak</th>
+                            <th @click="changeSort('harga')">Harga</th>
+                            <th @click="changeSort('qty')">Stok (Qty)</th>
+                            <th>Safety</th>
+                            <th>Status / Catatan</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="item in filteredAndSortedStok" :key="item.kode">
+                            <td><strong>{{ item.kode }}</strong><br>{{ item.judul }}</td>
+                            <td>{{ item.kategori }}</td>
+                            <td>{{ item.upbjj }}</td>
+                            <td>{{ item.lokasiRak }}</td>
+                            <td>{{ item.harga | formatRupiah }}</td>
+                            <td><input type="number" v-model.number="item.qty" class="qty-input" min="0"></td>
+                            <td>{{ item.safety | formatQty }}</td>
+                            <td>
+                                <status-badge :qty="item.qty" :safety="item.safety" :catatan="item.catatanHTML"></status-badge>
+                            </td>
+                            <td>
+                                <button @click="openEditModal(item)" class="action-btn edit-btn">Edit</button>
+                                <button @click="deleteItem(item)" class="action-btn delete-btn">Hapus</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <app-modal :is-open="isModalOpen" :title="modalTitle" @close="closeModalHandler">
+                <form @submit.prevent="handleFormSubmit" @keyup.enter="handleFormSubmit">
+                    <div class="form-row-grid">
+                        <label>Kode Barang:</label>
+                        <input type="text" v-model="isEditing ? currentEditItem.kode : newItem.kode" required :disabled="isEditing">
+                        
+                        <label>Nama Barang:</label>
+                        <input type="text" v-model="isEditing ? currentEditItem.judul : newItem.judul" required>
+                        
+                        <label>Kategori:</label>
+                        <select v-model="isEditing ? currentEditItem.kategori : newItem.kategori" required>
+                            <option value="">Pilih Kategori</option>
+                            <option v-for="kategori in kategorilist" :value="kategori">{{ kategori }}</option>
+                        </select>
+    
+                        <label>Stok (Qty):</label>
+                        <input type="number" v-model.number="isEditing ? currentEditItem.qty : newItem.qty" min="0" required>
+                        
+                        <label>Safety Stok:</label>
+                        <input type="number" v-model.number="isEditing ? currentEditItem.safety : newItem.safety" min="0" required>
+    
+                        <label>Harga:</label>
+                        <input type="number" v-model.number="isEditing ? currentEditItem.harga : newItem.harga" min="0" required>
+                    </div>
+                    <span v-if="validationError" class="error-message">{{ validationError }}</span>
+                    <button type="submit" class="submit-button">{{ isEditing ? 'Simpan Perubahan' : 'Tambahkan Data' }}</button>
+                </form>
+            </app-modal>
+        </div>
+    </template>
+</div>

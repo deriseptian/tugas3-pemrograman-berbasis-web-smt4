@@ -1,0 +1,58 @@
+<div>
+    <template id="tpl-order">
+        <div class="order-form-container">
+            <h2>Formulir Pemesanan Bahan Ajar</h2>
+            <form @submit.prevent="handleOrderSubmit">
+                
+                <div class="form-row-grid order-grid">
+                    
+                    <label for="orderNim">NIM:</label>
+                    <input type="text" id="orderNim" v-model="orderData.nim" required>
+                    
+                    <label for="orderNama">Nama Lengkap:</label>
+                    <input type="text" id="orderNama" v-model="orderData.nama" required>
+                    
+                    <label for="orderAlamat">Alamat Kirim:</label>
+                    <textarea id="orderAlamat" v-model="orderData.alamat" rows="2" required></textarea>
+                    
+                    <label for="orderPaket">Pilih Paket:</label>
+                    <select id="orderPaket" v-model="orderData.paketKode" required>
+                        <option value="" disabled>-- Pilih Paket Bahan Ajar --</option>
+                        <option v-for="paketItem in paketlist" :value="paketItem.kode">
+                            {{ paketItem.kode }} - {{ paketItem.nama }}
+                        </option>
+                    </select>
+    
+                    <label for="orderEkspedisi">Pilih Ekspedisi:</label>
+                    <select id="orderEkspedisi" v-model="orderData.ekspedisiKode" required>
+                        <option value="" disabled>-- Pilih Jenis Pengiriman --</option>
+                        <option v-for="ekspedisi in ekspedisilist" :value="ekspedisi.kode">
+                            {{ ekspedisi.ekspedisi }} ({{ ekspedisi.nama }})
+                        </option>
+                    </select>
+                    
+                    <label>Tanggal Pesan:</label>
+                    <input type="date" v-model="orderData.tanggalPesan" disabled class="input-readonly">
+    
+                    <div class="total-harga-display">
+                        <strong>Total Harga:</strong>
+                    </div>
+                    <div>
+                        <strong>{{ totalHarga | formatRupiah }}</strong>
+                    </div>
+                </div>
+    
+                <div class="package-details" v-if="orderData.paketKode">
+                    <h4>Isi Paket (Kode MK):</h4>
+                    <p>{{ packageContentList }}</p>
+                </div>
+                
+                <span v-if="validationError" class="error-message">{{ validationError }}</span>
+    
+                <button type="submit" class="submit-button" :disabled="isSubmitting || !orderData.paketKode">
+                    {{ isSubmitting ? 'Memproses...' : 'Buat Pesanan' }}
+                </button>
+            </form>
+        </div>
+    </template>
+</div>

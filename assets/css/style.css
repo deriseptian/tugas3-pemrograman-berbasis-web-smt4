@@ -1,0 +1,450 @@
+/* assets/css/style.css */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+h1 {
+    color: #004d40;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #00796b;
+    font-size: 20px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* --- Navigasi Tab --- */
+.main-nav {
+    display: flex;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.main-nav button {
+    background-color: transparent;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #555;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+    font-weight: bold;
+}
+
+.main-nav button:hover {
+    color: #004d40;
+}
+
+.main-nav button.active {
+    color: #00796b;
+    border-bottom: 3px solid #00796b;
+}
+
+hr {
+    border: 0;
+    height: 1px;
+    background-color: #eee;
+    margin: 20px 0;
+}
+
+/* --- Controls dan Tombol Aksi --- */
+.controls-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    padding: 10px 0;
+}
+
+.filter-controls {
+    flex-grow: 1;
+}
+
+.filter-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+.filter-controls select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    min-width: 150px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+.filter-controls label {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.add-button {
+    background-color: #4CAF50; /* Hijau */
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+.add-button:hover {
+    background-color: #45a049;
+}
+
+.reset-button, .action-btn, .search-button, .submit-button, .progress-btn {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background-color 0.3s;
+}
+
+.reset-button {
+    background-color: #f44336;
+    color: white;
+    margin-left: 10px;
+}
+
+.edit-btn { background-color: #2196F3; color: white; }
+.delete-btn { background-color: #f44336; color: white; margin-left: 5px; }
+
+/* --- Tabel Styling --- */
+.table-responsive {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+}
+th, td {
+    padding: 12px 10px;
+    text-align: left;
+    border: 1px solid #eee;
+    vertical-align: middle;
+}
+th {
+    background-color: #e0f2f1;
+    color: #333;
+    cursor: pointer;
+}
+th:hover {
+    background-color: #c8e6c9;
+}
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.qty-input {
+    width: 50px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    text-align: center;
+}
+
+/* ------------------------------------------- */
+/* --- Status Badge Component Styling --- */
+/* ------------------------------------------- */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    position: relative; /* Untuk tooltip */
+    cursor: default;
+}
+
+.status-badge i {
+    margin-right: 5px;
+}
+
+/* Status Coloring */
+.status-aman { background-color: #e8f5e9; color: #4caf50; } /* Hijau */
+.status-menipis { background-color: #fff3e0; color: #ff9800; } /* Orange */
+.status-kosong { background-color: #ffebee; color: #f44336; } /* Merah */
+
+/* Tooltip (CatatanHTML) */
+.tooltip-text {
+    visibility: hidden;
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 10px;
+    position: absolute;
+    z-index: 100;
+    bottom: 125%; /* Di atas badge */
+    left: 50%;
+    margin-left: -60px; /* Pusatkan tooltip */
+    min-width: 120px;
+    font-weight: normal;
+    font-size: 12px;
+    line-height: 1.4;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.status-badge:hover .tooltip-text {
+    visibility: visible; /* Tampilkan saat hover */
+}
+
+/* ------------------------------------------- */
+/* --- Modal Component Styling --- */
+/* ------------------------------------------- */
+.modal {
+    display: flex; 
+    position: fixed;
+    z-index: 100; /* Di atas konten lain */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5); /* Background gelap */
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    padding: 25px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 550px;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #000;
+}
+
+/* Modal Form Grid */
+.form-row-grid {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 15px 15px;
+    margin-bottom: 20px;
+}
+.form-row-grid label {
+    font-weight: bold;
+    align-self: center;
+    font-size: 14px;
+}
+.form-row-grid input, .form-row-grid select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.submit-button {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 20px;
+    font-size: 15px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* ------------------------------------------- */
+/* --- Tracking Component Styling --- */
+/* ------------------------------------------- */
+.tracking-search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.tracking-search input {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.search-button {
+    background-color: #00796b;
+    color: white;
+}
+
+.input-readonly {
+    background-color: #eee;
+    color: #555;
+    cursor: not-allowed;
+}
+
+.package-details {
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #e3f2fd;
+    border-left: 4px solid #2196f3;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.tracking-result {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #2196f3;
+    border-radius: 5px;
+}
+
+.tracking-header {
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+.tracking-header h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #2196f3;
+}
+.tracking-header p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.status-tracking {
+    color: #2196f3;
+    font-weight: bold;
+}
+
+.progress-form {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+.progress-form input {
+    flex-grow: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    padding-left: 20px;
+    margin-top: 15px;
+}
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 4px;
+    height: 100%;
+    width: 2px;
+    background-color: #ddd;
+}
+.timeline-item {
+    position: relative;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+.dot {
+    position: absolute;
+    left: -19px;
+    width: 10px;
+    height: 10px;
+    background-color: #00796b;
+    border-radius: 50%;
+    top: 5px;
+    z-index: 2;
+}
+.details {
+    margin-left: 10px;
+}
+.details .keterangan {
+    font-weight: bold;
+    margin: 0;
+}
+.details .datetime {
+    font-size: 12px;
+    color: #777;
+    display: block;
+    margin-top: 2px;
+}
+
+
+/* --- Order Form Component --- */
+.order-form-container {
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background-color: #f9f9f9;
+}
+
+/* Modifikasi Grid untuk form pemesanan */
+.order-grid {
+    /* Mengganti nama class agar tidak berkonflik dengan form-row-grid lainnya */
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 15px 15px;
+    margin-bottom: 20px;
+}
+
+.order-grid label {
+    font-size: 14px;
+    font-weight: bold;
+    align-self: flex-start; /* Label di atas input */
+}
+
+.order-grid textarea {
+    resize: vertical; /* Hanya boleh diubah tingginya */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.total-harga-display {
+    align-self: center;
+    font-size: 16px;
+    color: #00796b;
+}
+
+.package-details {
+    margin: 15px 0;
+    padding: 10px;
+    background-color: #f0f8ff;
+    border-left: 4px solid #1e88e5;
+    font-size: 14px;
+}
+
+/* Memastikan submit button memiliki margin di atas */
+.order-form-container .submit-button {
+    margin-top: 20px;
+}
